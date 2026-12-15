@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Bazaar — 64 Scenes, 768 Differences, 8 Worlds, 4 Modes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='38' cy='50' r='30' fill='%23f6c453'/%3E%3Ccircle cx='68' cy='50' r='30' fill='%234fd1b5' fill-opacity='0.85'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="game-title">TWINLIGHT BAZAAR</div>
+      <div id="game-subtitle">64 SCENES &middot; 768 DIFFERENCES &middot; 8 WORLDS &middot; 4 MODES</div>
+    </div>
+    <div id="scene-card">
+      <div id="scene-name">Harbor Market</div>
+      <div id="scene-meta">Scene 3/64 &middot; MEDIUM &middot; CLASSIC</div>
+    </div>
+    <div id="left-pill"><span id="left-count">12</span><span id="left-word">LEFT</span></div>
+    <div id="stat-stack">
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score-value">0</span></div>
+      <div class="stat"><span class="stat-label">STREAK</span><span id="streak-value">&times;0</span></div>
+    </div>
+    <div id="timer-card">
+      <div id="timer-row"><span id="timer-label">TIME</span><span id="timer-value">0:00</span></div>
+      <div id="timer-track"><div id="timer-fill"></div></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="panel-wrap" id="wrap-left">
+      <canvas id="panel-left" width="1240" height="1168"></canvas>
+      <div class="panel-tag tag-original">ORIGINAL</div>
+    </section>
+    <section class="panel-wrap" id="wrap-right">
+      <canvas id="panel-right" width="1240" height="1168"></canvas>
+      <div class="panel-tag tag-twin">TWIN</div>
+    </section>
+    <div id="zoom-lens"><canvas id="zoom-canvas" width="360" height="360"></canvas><div id="zoom-ring-label">ZOOM &times;2.2</div></div>
+    <canvas id="confetti" width="1280" height="800"></canvas>
+    <div id="win-overlay" class="hidden">
+      <div id="win-card">
+        <div id="win-title">ALL 12 FOUND!</div>
+        <div id="win-stats">Time 1:24 &middot; Score 1,840 &middot; Best streak &times;9</div>
+        <div id="win-stars">&#9733;&#9733;&#9733;</div>
+        <button id="win-next" class="big-button">NEXT SCENE &#9654;</button>
+      </div>
+    </div>
+    <div id="gallery-overlay" class="hidden">
+      <div id="gallery-head">
+        <span id="gallery-title">SCENE GALLERY — 64 SCENES IN 8 WORLDS</span>
+        <span id="gallery-legend">EASY &middot; MEDIUM &middot; HARD &middot; EXPERT</span>
+        <button id="gallery-close" class="small-button">CLOSE (G)</button>
+      </div>
+      <div id="gallery-grid"></div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="found-dots" aria-label="differences found"></div>
+    <div id="message-line">Click a difference on either picture. The twin hides 12 small changes.</div>
+    <nav id="controls">
+      <button id="btn-hint" class="ctl-button">&#128161; HINT <span id="hint-count">3</span></button>
+      <button id="btn-zoom" class="ctl-button">&#128269; ZOOM</button>
+      <button id="btn-gallery" class="ctl-button">&#9638; GALLERY</button>
+      <button id="btn-mode" class="ctl-button">MODE: CLASSIC</button>
+      <button id="btn-prev" class="ctl-button">&#9664; PREV</button>
+      <button id="btn-next" class="ctl-button">NEXT &#9654;</button>
+      <button id="btn-restart" class="ctl-button">&#8635;</button>
+    </nav>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
